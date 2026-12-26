@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Business Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="content">
+    <h2>Dashboard</h2>
+    <p id="pageError" class="message" hidden></p>
+    <section class="cards" id="cards"></section>
+
+    <section class="panel">
+      <h3>Recent invoices</h3>
+      <p id="noInvoices" class="empty" hidden>No invoices yet.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Paid</th><th>Status</th></tr>
+          </thead>
+          <tbody id="invoiceRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Low stock</h3>
+      <p id="noLow" class="empty" hidden>Nothing is low on stock.</p>
+      <ul class="list" id="lowStock"></ul>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

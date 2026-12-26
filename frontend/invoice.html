@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice - Business Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="content">
+    <p id="notFound" class="empty" hidden><span id="errText">Invoice not found.</span> <a href="invoices.html">Back to invoices</a></p>
+
+    <div id="detail" hidden>
+      <div class="toolbar">
+        <h2><span id="title"></span> <span id="statusBadge" class="badge"></span></h2>
+        <div class="no-print">
+          <button type="button" id="printBtn" class="small secondary">Print</button>
+          <button type="button" id="voidBtn" class="small danger" hidden>Void</button>
+          <a href="invoices.html">Back</a>
+        </div>
+      </div>
+
+      <p id="voidedNote" class="message" hidden>This invoice has been voided. Its stock was returned.</p>
+
+      <section class="panel">
+        <p id="meta" class="meta"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
+            <tbody id="itemRows"></tbody>
+          </table>
+        </div>
+        <div class="totals">
+          <div><span>Total</span><strong id="totalEl"></strong></div>
+          <div><span>Paid</span><strong id="paidEl"></strong></div>
+          <div><span>Balance due</span><strong id="balanceEl"></strong></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Payments</h3>
+        <p id="noPayments" class="empty" hidden>No payments yet.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Method</th><th>Amount</th><th>Recorded by</th></tr></thead>
+            <tbody id="paymentRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel no-print" id="payPanel">
+        <h3>Record payment</h3>
+        <form id="payForm" class="form-grid">
+          <div><label for="amount">Amount (&#8358;)</label><input id="amount" type="number" min="0" step="0.01"></div>
+          <div>
+            <label for="method">Method</label>
+            <select id="method">
+              <option value="cash">Cash</option>
+              <option value="transfer">Transfer</option>
+              <option value="pos">POS</option>
+            </select>
+          </div>
+          <p id="payMessage" class="message" hidden></p>
+          <div class="form-actions"><button type="submit">Save payment</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/invoice.js"></script>
+</body>
+</html>

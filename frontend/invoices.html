@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices - Business Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="content">
+    <div class="toolbar">
+      <h2>Invoices</h2>
+      <a class="btn" href="invoice-new.html">+ New invoice</a>
+    </div>
+    <p id="pageError" class="message" hidden></p>
+
+    <section class="panel">
+      <p id="empty" class="empty" hidden>No invoices yet.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Number</th><th>Date</th><th>Customer</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="invoiceRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/invoices.js"></script>
+</body>
+</html>

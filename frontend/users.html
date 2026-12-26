@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff - Business Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="content">
+    <p id="denied" class="empty" hidden>This page is for the admin only.</p>
+
+    <div id="page">
+      <h2>Staff</h2>
+      <p id="pageError" class="message" hidden></p>
+
+      <section class="panel">
+        <h3>Add staff account</h3>
+        <p class="meta">Passwords are stored securely (hashed) by the server. Staff log in with the username and password you set here.</p>
+        <form id="staffForm" class="form-grid">
+          <div><label for="fullName">Full name</label><input id="fullName" type="text"></div>
+          <div><label for="uname">Username</label><input id="uname" type="text" autocomplete="off"></div>
+          <div><label for="pass">Password</label><input id="pass" type="password" autocomplete="new-password"></div>
+          <p id="message" class="message" hidden></p>
+          <div class="form-actions"><button type="submit">Create staff</button></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Status</th><th></th></tr></thead>
+            <tbody id="staffRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>
